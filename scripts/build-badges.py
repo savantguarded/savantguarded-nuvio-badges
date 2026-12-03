@@ -47,7 +47,7 @@ for f in data.get("filters", []):
             f["imageURL"] = mapping[u]
         else:
             missing += 1
-json.dump(data, open(os.path.join(out, "badges.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+json.dump(data, open(os.path.join(out, "badges-main.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 
 before = sum(r[0] for r in report); after = sum(r[1] for r in report)
 print(f"{len(report)} images, {before/1024:.0f} KB -> {after/1024:.0f} KB, unmapped URLs: {missing}")

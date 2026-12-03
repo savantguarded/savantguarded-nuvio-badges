@@ -1,6 +1,6 @@
-"""Vishal pack: the mono pack's rules with logos from "Vishal Custom Badges", combos split into singles.
-Source art (trimmed) lives in assets/vishal/<filter id>.png; DVD is from Wikimedia Commons (File:DVD_logo.svg).
-Every logo has the same visible height. usage: python3 -I scripts/build-vishal-pack.py"""
+"""Colour pack: the mono pack's rules with logos from the "Vishal Custom Badges" file, combos split into singles.
+Source art (trimmed) lives in assets/colour/<filter id>.png; DVD is from Wikimedia Commons (File:DVD_logo.svg).
+Every logo has the same visible height. usage: python3 -I scripts/build-colour-pack.py"""
 import json, os, re
 from PIL import Image
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -21,30 +21,30 @@ DROP = {"gq-scr", "seadex-release", "regraded-release", "uncensored-edition", "b
 pack["filters"] = [f for f in pack["filters"] if f["id"] not in DROP]
 widest = 0
 for f in pack["filters"]:
-    im = Image.open(os.path.join(root, "assets/vishal", f["id"] + ".png")).convert("RGBA")
+    im = Image.open(os.path.join(root, "assets/colour", f["id"] + ".png")).convert("RGBA")
     w = round(im.width * GLYPH / im.height)
     if w + 2 * PAD > MAX_W:
         raise SystemExit(f"{f['id']} too wide: {w}")
     widest = max(widest, w + 2 * PAD)
     out = Image.new("RGBA", (w + 2 * PAD, H))
     out.alpha_composite(im.resize((w, GLYPH), Image.LANCZOS), (PAD, (H - GLYPH) // 2))
-    name = f"vishal-v3-{f['id']}.png"
+    name = f"colour-v1-{f['id']}.png"
     out.save(os.path.join(pub, "img", name), optimize=True)
     f.update(imageURL=BASE + name, tagStyle="filled and bordered", tagColor="#00000000",
              borderColor="#00000000", textColor="#00000000")
-# Outline box on every badge; resolutions are solid boxes with matching Geist Bold text (assets/vishal-res).
+# Outline box on every badge; resolutions are solid boxes with matching Geist Bold text (assets/colour-res).
 FILL = {"r-4k": "#AC2323", "r-1440p": "#6E3C73", "r-1080": "#17807E", "r-720": "#A84E24",
         "r-576p": "#A86C1C", "r-480p": "#68741E", "r-360p": "#2F7EA6"}
 for f in pack["filters"]:
     c = FILL.get(f["id"])
     if c:
-        name = f"vishal-v3-{f['id']}.png"
-        Image.open(os.path.join(root, "assets/vishal-res", f["id"] + ".png")).save(os.path.join(pub, "img", name), optimize=True)
+        name = f"colour-v1-{f['id']}.png"
+        Image.open(os.path.join(root, "assets/colour-res", f["id"] + ".png")).save(os.path.join(pub, "img", name), optimize=True)
         f.update(tagStyle="filled", tagColor=c, borderColor=c, textColor="#FFFFFF")
     else:
         f.update(borderColor="#55595F")
 ORDER = ["gr", "gv", "gq", "ga", "imax", "gst"]
 pack["groups"].sort(key=lambda g: ORDER.index(g["id"]))
 pack["filters"].sort(key=lambda f: ORDER.index(f["groupId"]))
-json.dump(pack, open(os.path.join(pub, "badges-vishal.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+json.dump(pack, open(os.path.join(pub, "badges-colour.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 print(len(pack["filters"]), "filters, widest", widest)

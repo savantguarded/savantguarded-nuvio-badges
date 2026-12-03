@@ -2,7 +2,7 @@
 
 The official Nuvio badge generator (nuvio-badges.skoruppa.workers.dev) offers palettes such
 as colorful, neon, stealth and gold; they share icons and differ only in colours. Output:
-public/badges-nuvio-official-<palette>.json, images img/nuvio-<palette>-v2-*.png.
+public/badges-official-<palette>.json, images img/nuvio-<palette>-v2-*.png.
 
 Starts from public/badges-mono.json (same filters, ids and order, minus the combos below). For every
 filter the skoruppa pack also covers, the image is replaced with skoruppa's icon (white
@@ -79,7 +79,7 @@ img_dir = os.path.join(pub, "img")
 
 palette = sys.argv[1]
 PREFIX = f"nuvio-{palette}-v2-"
-OUT = f"badges-nuvio-official-{palette}.json"
+OUT = f"badges-official-{palette}.json"
 sk = {f["id"]: f for f in json.load(open(sys.argv[2], encoding="utf-8"))["filters"]}
 pack = json.load(open(os.path.join(pub, "badges-mono.json"), encoding="utf-8"))
 

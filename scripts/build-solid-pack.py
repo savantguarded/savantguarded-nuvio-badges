@@ -1,6 +1,6 @@
 """Build the 'solid' variant of the badge pack (kingsizew solid style).
 
-Keeps the filters, ids and patterns of public/badges.json untouched, and takes
+Keeps the filters, ids and patterns of public/badges-main.json untouched, and takes
 imageURL + tagStyle + tagColor + borderColor + textColor from kingsizew's
 solid_badges_v2.json (matched by pattern). Images are black on transparent, resized to
 80 px tall, written to public/img/solid-*.png (covered by the immutable cache header).
@@ -17,7 +17,7 @@ root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 out_dir = os.path.join(root, "public")
 os.makedirs(os.path.join(out_dir, "img"), exist_ok=True)
 
-mine = json.load(open(os.path.join(out_dir, "badges.json"), encoding="utf-8"))
+mine = json.load(open(os.path.join(out_dir, "badges-main.json"), encoding="utf-8"))
 solid = json.load(open(os.path.join(ks, "solid_badges_v2.json"), encoding="utf-8"))
 by_pattern = {f["pattern"]: f for f in solid["filters"]}
 

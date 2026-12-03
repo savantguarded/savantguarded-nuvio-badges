@@ -62,7 +62,7 @@ def text_image(label, color, px_per_dp, ss=SS, min_dp=34):
 def slug(label):
     return ''.join(c if c.isalnum() else '-' for c in label.lower()).strip('-').replace('--', '-')
 
-pack = json.load(open(f'{REPO}/public/badges.json', encoding='utf-8'))
+pack = json.load(open(f'{REPO}/public/badges-main.json', encoding='utf-8'))
 ids = [f['id'] for f in pack['filters']]
 missing = set(ids) - set(LABELS); assert not missing, missing
 def group_min(gid):
