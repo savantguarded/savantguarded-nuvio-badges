@@ -13,7 +13,7 @@ Stream badge packs for Nuvio's **Fusion badge URLs** (Profile → Layout → Str
 | Nuvio Official · Neon | Official Nuvio icons, teal glyphs on dark chips | `https://savantguarded-nuvio-badges.vercel.app/badges-nuvio-official-neon.json` |
 | Nuvio Official · Stealth | Official Nuvio icons, grey glyphs on faint chips | `https://savantguarded-nuvio-badges.vercel.app/badges-nuvio-official-stealth.json` |
 | Nuvio Official · Gold | Official Nuvio icons, gold glyphs, gold outline | `https://savantguarded-nuvio-badges.vercel.app/badges-nuvio-official-gold.json` |
-| Vishal | Vishal Custom Badges logos, no chip, one logo height; 36 filters, combos shown as separate badges | `https://savantguarded-nuvio-badges.vercel.app/badges-vishal.json` |
+| Vishal | Vishal Custom Badges logos in outline boxes, solid resolution boxes; 36 filters, combos shown as separate badges | `https://savantguarded-nuvio-badges.vercel.app/badges-vishal.json` |
 
 ## How it works
 

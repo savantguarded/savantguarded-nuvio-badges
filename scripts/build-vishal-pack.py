@@ -28,10 +28,21 @@ for f in pack["filters"]:
     widest = max(widest, w + 2 * PAD)
     out = Image.new("RGBA", (w + 2 * PAD, H))
     out.alpha_composite(im.resize((w, GLYPH), Image.LANCZOS), (PAD, (H - GLYPH) // 2))
-    name = f"vishal-v2-{f['id']}.png"
+    name = f"vishal-v3-{f['id']}.png"
     out.save(os.path.join(pub, "img", name), optimize=True)
     f.update(imageURL=BASE + name, tagStyle="filled and bordered", tagColor="#00000000",
              borderColor="#00000000", textColor="#00000000")
+# Outline box on every badge; resolutions are solid boxes with matching Geist Bold text (assets/vishal-res).
+FILL = {"r-4k": "#AC2323", "r-1440p": "#6E3C73", "r-1080": "#17807E", "r-720": "#A84E24",
+        "r-576p": "#A86C1C", "r-480p": "#68741E", "r-360p": "#2F7EA6"}
+for f in pack["filters"]:
+    c = FILL.get(f["id"])
+    if c:
+        name = f"vishal-v3-{f['id']}.png"
+        Image.open(os.path.join(root, "assets/vishal-res", f["id"] + ".png")).save(os.path.join(pub, "img", name), optimize=True)
+        f.update(tagColor=c, borderColor=c, textColor="#FFFFFF")
+    else:
+        f.update(borderColor="#55595F")
 ORDER = ["gr", "gv", "gq", "ga", "imax", "gst"]
 pack["groups"].sort(key=lambda g: ORDER.index(g["id"]))
 pack["filters"].sort(key=lambda f: ORDER.index(f["groupId"]))
