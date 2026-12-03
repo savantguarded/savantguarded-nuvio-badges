@@ -40,7 +40,7 @@ for f in pack["filters"]:
     if c:
         name = f"vishal-v3-{f['id']}.png"
         Image.open(os.path.join(root, "assets/vishal-res", f["id"] + ".png")).save(os.path.join(pub, "img", name), optimize=True)
-        f.update(tagColor=c, borderColor=c, textColor="#FFFFFF")
+        f.update(tagStyle="filled", tagColor=c, borderColor=c, textColor="#FFFFFF")
     else:
         f.update(borderColor="#55595F")
 ORDER = ["gr", "gv", "gq", "ga", "imax", "gst"]
