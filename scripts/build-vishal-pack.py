@@ -6,7 +6,7 @@ from PIL import Image
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 pub = os.path.join(root, "public")
 BASE = "https://savantguarded-nuvio-badges.vercel.app/img/"
-H, GLYPH, PAD, MAX_W = 80, 52, 8, 460
+H, GLYPH, PAD, MAX_W = 80, 70, 4, 460
 src = open(os.path.join(root, "scripts/build-official-pack.py"), encoding="utf-8").read()
 # reuse the tested combo-splitting rules
 ns = {"sys": __import__("sys")}
@@ -28,7 +28,7 @@ for f in pack["filters"]:
     widest = max(widest, w + 2 * PAD)
     out = Image.new("RGBA", (w + 2 * PAD, H))
     out.alpha_composite(im.resize((w, GLYPH), Image.LANCZOS), (PAD, (H - GLYPH) // 2))
-    name = f"vishal-v1-{f['id']}.png"
+    name = f"vishal-v2-{f['id']}.png"
     out.save(os.path.join(pub, "img", name), optimize=True)
     f.update(imageURL=BASE + name, tagStyle="filled and bordered", tagColor="#00000000",
              borderColor="#00000000", textColor="#00000000")
