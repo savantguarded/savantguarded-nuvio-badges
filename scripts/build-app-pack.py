@@ -1,4 +1,4 @@
-"""App pack: the fork's details / OSD badge look, drawn as large as the sources panel allows. 4K filled, the rest outlined.
+"""App pack: the fork's details / OSD badge look, drawn as large as the sources panel allows. 4K filled, the rest outlined and colour-coded by category.
 Logos in assets/app come from the fork's res/drawable/nuvio_c_logo_*.xml. Same filters as badges-colour.json (build that first).
 usage: python3 -I scripts/build-app-pack.py <Geist-SemiBold.ttf>   (npm pack geist)"""
 import json, os, sys
@@ -42,16 +42,28 @@ for f in pack["filters"]:
         small = Image.new("RGBA", (452, 80))
         small.alpha_composite(im.resize((452, h), Image.LANCZOS), (0, (80 - h) // 2))
         im = small
+    # colour by category (content and outline together); text at 80%, logos at 92%
+    c = ("#EBEBEB" if i.startswith("r-") else "#E0B862" if i == "a-dv" or i.startswith("v-h") else
+         "#78BEFF" if i.startswith(("a-", "gv-")) else "#AAB0BA" if i.startswith(("q-", "src-")) else "#BEA0F0")
+    k = .92 if i in LOGOS else .8
+    im = im.resize((round(im.width * k), round(80 * k)), Image.LANCZOS)
+    pad = Image.new("RGBA", (im.width, 80))
+    pad.alpha_composite(im, (0, (80 - im.height) // 2))
+    im = pad
+    if not filled:
+        a = im.getchannel("A")
+        im = Image.new("RGBA", im.size, c)
+        im.putalpha(a)
     w = max(im.width + 8, 196 if i.startswith("r-") else 0)
     if w > 460:
         raise SystemExit(f"{i} too wide: {w}")
     out = Image.new("RGBA", (w, 80))
     out.alpha_composite(im, ((w - im.width) // 2, 0))
-    name = f"app-v1-{i}.png"
+    name = f"app-v2-{i}.png"
     out.save(os.path.join(pub, "img", name), optimize=True)
     f.update(imageURL=BASE + name, textColor="#FFFFFF",
              tagStyle="filled" if filled else "filled and bordered",
              tagColor="#EBEBEB" if filled else "#00000000",
-             borderColor="#EBEBEB" if filled else "#93969A")
+             borderColor=c)
 json.dump(pack, open(os.path.join(pub, "badges-app.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 print(len(pack["filters"]), "filters")
