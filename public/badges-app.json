@@ -179,7 +179,7 @@
       "name": "HDR",
       "groupId": "gv",
       "isEnabled": true,
-      "pattern": "(?s)^(?=.*⁣‌‌‌‌‌‍‌‌⁤)(?!.*(?:⁣‌‌‌‌‌‌‍‌⁤|⁣‌‌‌‌‌‌‍‍⁤))",
+      "pattern": "(?s)^(?=.*⁣‌‌‌‌‌‍‌‌⁤)(?!.*(?:⁣‌‌‌‌‌‌‍‌⁤|⁣‌‌‌‌‌‌‍‍⁤))(?!.*⁣‌‌‌‌‌‌‌‍⁤)",
       "imageURL": "https://savantguarded-nuvio-badges.vercel.app/img/app-v2-v-hdr.png",
       "tagColor": "#00000000",
       "borderColor": "#E0B862",

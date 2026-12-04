@@ -43,11 +43,11 @@ for f in pack["filters"]:
         f.update(tagStyle="filled", tagColor=c, borderColor=c, textColor="#FFFFFF")
     else:
         f.update(borderColor="#55595F")
-# HDR10 / HDR10+ are hidden when the release also has Dolby Vision (the app packs inherit this)
+# HDR10 / HDR10+ / HDR are hidden when the release also has Dolby Vision (the app packs inherit this)
 dv = next(f["pattern"] for f in pack["filters"] if f["id"] == "a-dv")
 marker = re.fullmatch(r"\(\?s\)\^\(\?=\.\*(.+)\)", dv).group(1)
 for f in pack["filters"]:
-    if f["id"] in ("v-hdr10", "v-hdr10p"):
+    if f["id"] in ("v-hdr10", "v-hdr10p", "v-hdr"):
         f["pattern"] += f"(?!.*{marker})"
 ORDER = ["gr", "gv", "gq", "ga", "imax", "gst"]
 pack["groups"].sort(key=lambda g: ORDER.index(g["id"]))
