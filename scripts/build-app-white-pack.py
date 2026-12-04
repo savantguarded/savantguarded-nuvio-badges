@@ -65,9 +65,15 @@ for f in pack["filters"]:
     if filled:  # narrowest the panel allows (34dp slot = 170 px)
         x = (im.width - 170) // 2
         im = im.crop((x, 0, x + 170, 80))
-    name = f"appwhite-v3-{i}.png"
+    # two accents: gold for REMUX, dim red for weak sources
+    accent = "#E8BE5A" if i == "q-r" else "#D66864" if i in ("src-hdrip", "src-webrip", "r-360p", "r-480p") else None
+    if accent:
+        a = im.getchannel("A")
+        im = Image.new("RGBA", im.size, accent)
+        im.putalpha(a)
+    name = f"appwhite-v4-{i}.png"
     im.save(os.path.join(pub, "img", name), optimize=True)
-    f.update(imageURL=BASE + name, borderColor="#EBEBEB" if filled else "#93969A")
+    f.update(imageURL=BASE + name, borderColor="#EBEBEB" if filled else accent or "#93969A")
 ORDER = ["gr", "gq", "gv", "ga", "imax", "gst"]
 pack["groups"].sort(key=lambda g: ORDER.index(g["id"]))
 pack["filters"].sort(key=lambda f: ORDER.index(f["groupId"]))

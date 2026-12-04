@@ -5,7 +5,7 @@ Stream badge packs for Nuvio's **Fusion badge URLs** (Profile → Layout → Str
 | Pack | Look | Link |
 |---|---|---|
 | App | App badge look, colour-coded by category | `https://savantguarded-nuvio-badges.vercel.app/badges-app.json` |
-| App White | App badge look, all white, Figtree, IMAX and DTS:X logos, no Theatrical; order: resolution, source, visual, sound, extras | `https://savantguarded-nuvio-badges.vercel.app/badges-app-white.json` |
+| App White | App badge look, all white, Figtree, IMAX and DTS:X logos, gold REMUX, red weak sources, no Theatrical; order: resolution, source, visual, sound, extras | `https://savantguarded-nuvio-badges.vercel.app/badges-app-white.json` |
 | Colour | Colour logos, outline boxes, solid resolution boxes | `https://savantguarded-nuvio-badges.vercel.app/badges-colour.json` |
 | Tiered | Filled mono text, greyscale tiers | `https://savantguarded-nuvio-badges.vercel.app/badges-tiered.json` |
 | Filled | Filled mono text, one fill | `https://savantguarded-nuvio-badges.vercel.app/badges-filled.json` |
