@@ -6,6 +6,7 @@ root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 pub = os.path.join(root, "public")
 BASE = "https://savantguarded-nuvio-badges.vercel.app/img/"
 pack = json.load(open(os.path.join(pub, "badges-app.json"), encoding="utf-8"))
+pack["filters"] = [f for f in pack["filters"] if f["id"] != "edition-theatrical"]
 for f in pack["filters"]:
     i = f["id"]
     im = Image.open(os.path.join(pub, "img", f"app-v2-{i}.png")).convert("RGBA")
@@ -14,7 +15,10 @@ for f in pack["filters"]:
         a = im.getchannel("A")
         im = Image.new("RGBA", im.size, "#FFFFFF")
         im.putalpha(a)
-    name = f"appwhite-v1-{i}.png"
+    if filled:  # narrowest the panel allows (34dp slot = 170 px)
+        x = (im.width - 170) // 2
+        im = im.crop((x, 0, x + 170, 80))
+    name = f"appwhite-v2-{i}.png"
     im.save(os.path.join(pub, "img", name), optimize=True)
     f.update(imageURL=BASE + name, borderColor="#EBEBEB" if filled else "#93969A")
 ORDER = ["gr", "gq", "gv", "ga", "imax", "gst"]
