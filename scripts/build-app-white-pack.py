@@ -7,12 +7,20 @@ pub = os.path.join(root, "public")
 BASE = "https://savantguarded-nuvio-badges.vercel.app/img/"
 pack = json.load(open(os.path.join(pub, "badges-app.json"), encoding="utf-8"))
 pack["filters"] = [f for f in pack["filters"] if f["id"] != "edition-theatrical"]
-# words in Figtree SemiBold; IMAX, IMAX Enhanced and DTS:X as logos (art from assets/colour, in white)
+# words in Figtree Bold; IMAX, IMAX Enhanced and DTS:X as logos (art from assets/colour, in white)
 src = open(os.path.join(root, "scripts/build-app-pack.py"), encoding="utf-8").read()
 WORDS = ast.literal_eval(re.search(r"WORDS = (\{.*?\})", src, re.S).group(1))
 LOGOS = {"v-imax-2": 44, "v-imax-e-2": 68, "a-dtsx": 56}
+# optical balance: final ink height (px of 80) for solid logos
+HEIGHTS = {"a-dd": 60, "a-dp": 60, "a-dts": 48, "a-dtsx": 48, "v-imax-2": 46, "v-imax-e-2": 62}
+def rescale(im, h):
+    c = im.crop(im.getchannel("A").point(lambda v: 255 if v > 40 else 0).getbbox())
+    c = c.resize((round(c.width * h / c.height), h), Image.LANCZOS)
+    out = Image.new("RGBA", (c.width + 8, 80), (255, 255, 255, 0))
+    out.alpha_composite(c, (4, (80 - h) // 2))
+    return out
 font = ImageFont.truetype(os.path.join(root, "assets/app/figtree.ttf"), 64)
-font.set_variation_by_axes([600 if a.get("name") in (b"Weight", b"wght") else a["default"] for a in font.get_variation_axes()])
+font.set_variation_by_axes([700 if a.get("name") in (b"Weight", b"wght") else a["default"] for a in font.get_variation_axes()])
 def shrink(im):
     im = im.resize((round(im.width * .8), 64), Image.LANCZOS)
     out = Image.new("RGBA", (im.width, 80), (255, 255, 255, 0))
@@ -37,7 +45,7 @@ def dts(suffix):
     a = Image.open(os.path.join(root, "assets/app/dts.png")).convert("RGBA")
     a = a.resize((round(a.width * 60 / a.height), 60), Image.LANCZOS)
     fs = font.font_variant(size=66)
-    fs.set_variation_by_axes([600 if x.get("name") in (b"Weight", b"wght") else x["default"] for x in fs.get_variation_axes()])
+    fs.set_variation_by_axes([700 if x.get("name") in (b"Weight", b"wght") else x["default"] for x in fs.get_variation_axes()])
     l, _, r, _ = fs.getbbox(suffix, anchor="ls")
     im = Image.new("RGBA", (a.width + 18 + r - l, 80), (255, 255, 255, 0))
     im.alpha_composite(a, (4, 10))
@@ -61,6 +69,8 @@ for f in pack["filters"]:
             wide = Image.new("RGBA", (170, 80), (255, 255, 255, 0))
             wide.alpha_composite(im, ((170 - im.width) // 2, 0))
             im = wide
+    if i in HEIGHTS:
+        im = rescale(im, HEIGHTS[i])
     assert im.width <= 460, (i, im.width)
     if filled:  # narrowest the panel allows (34dp slot = 170 px)
         x = (im.width - 170) // 2
@@ -71,7 +81,7 @@ for f in pack["filters"]:
         a = im.getchannel("A")
         im = Image.new("RGBA", im.size, accent)
         im.putalpha(a)
-    name = f"appwhite-v5-{i}.png"
+    name = f"appwhite-v6-{i}.png"
     im.save(os.path.join(pub, "img", name), optimize=True)
     f.update(imageURL=BASE + name, borderColor="#EBEBEB" if filled else accent or "#93969A")
 ORDER = ["gr", "gq", "gv", "ga", "imax", "gst"]
