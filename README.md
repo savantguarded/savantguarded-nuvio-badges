@@ -7,15 +7,8 @@ Stream badge packs for Nuvio's **Fusion badge URLs** (Profile → Layout → Str
 | App | App badge look, colour-coded by category | `https://savantguarded-nuvio-badges.vercel.app/badges-app.json` |
 | App White | App badge look, all white, Figtree, IMAX and DTS:X logos, gold REMUX, red weak sources, no Theatrical; order: resolution, source, visual, sound, extras | `https://savantguarded-nuvio-badges.vercel.app/badges-app-white.json` |
 | Colour | Colour logos, outline boxes, solid resolution boxes | `https://savantguarded-nuvio-badges.vercel.app/badges-colour.json` |
-| Tiered | Filled mono text, greyscale tiers | `https://savantguarded-nuvio-badges.vercel.app/badges-tiered.json` |
-| Filled | Filled mono text, one fill | `https://savantguarded-nuvio-badges.vercel.app/badges-filled.json` |
 | Main | Outlined logos | `https://savantguarded-nuvio-badges.vercel.app/badges-main.json` |
-| Solid | Solid logos, colour tiers | `https://savantguarded-nuvio-badges.vercel.app/badges-solid.json` |
 | Mono | Logos on white | `https://savantguarded-nuvio-badges.vercel.app/badges-mono.json` |
-| Official Colorful | Official Nuvio icons | `https://savantguarded-nuvio-badges.vercel.app/badges-official-colorful.json` |
-| Official Neon | Official Nuvio icons, teal | `https://savantguarded-nuvio-badges.vercel.app/badges-official-neon.json` |
-| Official Stealth | Official Nuvio icons, grey | `https://savantguarded-nuvio-badges.vercel.app/badges-official-stealth.json` |
-| Official Gold | Official Nuvio icons, gold | `https://savantguarded-nuvio-badges.vercel.app/badges-official-gold.json` |
 
 ## How it works
 

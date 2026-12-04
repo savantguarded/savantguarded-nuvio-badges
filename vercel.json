@@ -32,31 +32,6 @@
       "permanent": false
     },
     {
-      "source": "/badges-colorful.json",
-      "destination": "/badges-official-colorful.json",
-      "permanent": false
-    },
-    {
-      "source": "/badges-nuvio-official-colorful.json",
-      "destination": "/badges-official-colorful.json",
-      "permanent": false
-    },
-    {
-      "source": "/badges-nuvio-official-neon.json",
-      "destination": "/badges-official-neon.json",
-      "permanent": false
-    },
-    {
-      "source": "/badges-nuvio-official-stealth.json",
-      "destination": "/badges-official-stealth.json",
-      "permanent": false
-    },
-    {
-      "source": "/badges-nuvio-official-gold.json",
-      "destination": "/badges-official-gold.json",
-      "permanent": false
-    },
-    {
       "source": "/badges.json",
       "destination": "/badges-main.json",
       "permanent": false
