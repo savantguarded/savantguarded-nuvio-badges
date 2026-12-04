@@ -66,12 +66,12 @@ for f in pack["filters"]:
         x = (im.width - 170) // 2
         im = im.crop((x, 0, x + 170, 80))
     # two accents: gold for REMUX, dim red for weak sources
-    accent = "#E8BE5A" if i == "q-r" else "#D66864" if i in ("src-hdrip", "src-webrip", "r-360p", "r-480p") else None
+    accent = "#E8BE5A" if i == "q-r" else "#D66864" if i in ("src-hdrip", "r-360p", "r-480p") else None
     if accent:
         a = im.getchannel("A")
         im = Image.new("RGBA", im.size, accent)
         im.putalpha(a)
-    name = f"appwhite-v4-{i}.png"
+    name = f"appwhite-v5-{i}.png"
     im.save(os.path.join(pub, "img", name), optimize=True)
     f.update(imageURL=BASE + name, borderColor="#EBEBEB" if filled else accent or "#93969A")
 ORDER = ["gr", "gq", "gv", "ga", "imax", "gst"]
